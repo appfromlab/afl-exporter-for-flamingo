@@ -47,45 +47,44 @@ jobs:
     # • a "run" command (an arbitrary CLI command to execute) OR a "uses" command that pulls in and executes a 3rd party action.
     steps:
 
-    # Most workflows begin by checking out the repository into the workflow filesystem.
-    #
-    # This is just like cloning a repository except it only checks out the specific commit
-    # the job is executed for. In our case here, the commit that the release is attached to.
-    - name: Checkout code
-      uses: actions/checkout@v2
-
-    - name: WordPress Plugin Deploy
-
-      # You can add unique ids to specific steps if you want to reference their output later in the workflow.
+      # Most workflows begin by checking out the repository into the workflow filesystem.
       #
-      # Here, this unique identifier lets us use the output from the action to get the zip-path later.
-      id: deploy
+      # This is just like cloning a repository except it only checks out the specific commit
+      # the job is executed for. In our case here, the commit that the release is attached to.
+      - name: Checkout repository
+        # Use actions/checkout@7.0.1
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
 
-      # The use statement lets us pull in the work done by 10up to deploy the plugin to the WordPress repository.
-      uses: 10up/action-wordpress-plugin-deploy@stable
+      - name: WordPress Plugin Deploy
 
-      # Steps can also provide arguments, so this configures 10up's action to also generate a zip file.
-      with:
-        generate-zip: true
+        # You can add unique ids to specific steps if you want to reference their output later in the workflow.
+        #
+        # Here, this unique identifier lets us use the output from the action to get the zip-path later.
+        id: deploy
 
-      # Steps can also set environment variables which can be configured in the Github settings for the
-      # repository. Here, we are using action secrets SVN_USERNAME, SVN_PASSWORD, and PLUGIN_SLUG which
-      # authenticate with WordPress and lets the action deploy our plugin to the repository.
-      #
-      # To learn more about setting and using secrets with Github Actions, check out: https://docs.github.com/en/actions/security-guides/encrypted-secrets?tool=webui#about-encrypted-secrets
-      env:
-        SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
-        SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
+        # The use statement lets us pull in the work done by 10up to deploy the plugin to the WordPress repository.
+        # Use 10up/action-wordpress-plugin-deploy@2.3.0
+        uses: 10up/action-wordpress-plugin-deploy@54bd289b8525fd23a5c365ec369185f2966529c2
 
-    # After the deploy, we also want to create a zip and upload it to the release on Github. We don't want
-    # users to have to go to the repository to find our plugin :).
-    - name: Upload release asset
-      uses: softprops/action-gh-release@v2
-      env:
-        # Note, this is an exception to action secrets: GH_TOKEN is always available and provides access to
-        # the current repository this action runs in.
-        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        # Steps can also provide arguments, so this configures 10up's action to also generate a zip file.
+        with:
+          generate-zip: true
 
-      with:
-        # Provide what the file should be named when attached to the release (plugin-name.zip)
-        files: ${{ github.workspace }}/${{ github.event.repository.name }}.zip
+        # Steps can also set environment variables which can be configured in the Github settings for the
+        # repository. Here, we are using action secrets SVN_USERNAME, SVN_PASSWORD, and PLUGIN_SLUG which
+        # authenticate with WordPress and lets the action deploy our plugin to the repository.
+        #
+        # To learn more about setting and using secrets with Github Actions, check out: https://docs.github.com/en/actions/security-guides/encrypted-secrets?tool=webui#about-encrypted-secrets
+        env:
+          SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
+          SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
+
+      # After the deploy, we also want to create a zip and upload it to the release on Github. We don't want
+      # users to have to go to the repository to find our plugin :).
+      # Upload ZIP file as a release asset
+      - name: Upload ZIP to Github Release
+        # Use softprops/action-gh-release@v3.0.6
+        uses: softprops/action-gh-release@76df9a0d4636bcedaa4271df5a97749b18adabf5
+        with:
+          # Provide what the file should be named when attached to the release (plugin-name.zip)
+          files: ${{ github.workspace }}/${{ github.event.repository.name }}.zip

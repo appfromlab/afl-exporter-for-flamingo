@@ -8,9 +8,9 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      # Checkout the repository
       - name: Checkout repository
-        uses: actions/checkout@v5
+        # Use actions/checkout@7.0.1
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
 
       # Create a temporary directory for the plugin
       - name: Create plugin build directory
@@ -27,8 +27,9 @@ jobs:
             . .build/${{ vars.PLUGIN_FOLDER_NAME }}/${{ vars.PLUGIN_FOLDER_NAME }}/
 
       # Upload plugin directory as a workflow artifact
-      - name: Upload plugin as artifact
-        uses: actions/upload-artifact@v4
+      - name: Upload plugin as Action Artifact
+        # Use actions/upload-artifact@v7.0.2
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: ${{ vars.PLUGIN_FOLDER_NAME }}-v${{ github.ref_name}}-test
           path: .build/${{ vars.PLUGIN_FOLDER_NAME }}/
