@@ -2,6 +2,8 @@
 
 A WordPress plugin that extends the [Flamingo](https://wordpress.org/plugins/flamingo/) plugin's CSV export functionality by providing developer-friendly hooks to customize the export data.
 
+This plugin is available on the [WordPress.org](https://wordpress.org/plugins/afl-exporter-for-flamingo/) plugin repository.
+
 ## Description
 
 AFL Exporter for Flamingo enhances the Flamingo plugin's CSV export capabilities by introducing two powerful filters that allow developers to modify the CSV header and individual row data before export. This makes it easy to customize your Flamingo contact form submission exports without modifying the core plugin.
