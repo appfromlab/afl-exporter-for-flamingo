@@ -14,6 +14,8 @@ AFL Exporter for Flamingo enhances the CSV export functionality of the [Flamingo
 
 No configuration is needed - simply install the plugin and use the filters in your theme or plugin code.
 
+Sample codes in our [Github Repo](https://github.com/appfromlab/afl-exporter-for-flamingo/).
+
 = Key Features =
 
 * `afl_exporter_for_flamingo_inbound_csv_header` filter to customize CSV headers
