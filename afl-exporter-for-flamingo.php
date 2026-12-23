@@ -44,7 +44,7 @@ define( 'AFL_EXPORTER_FOR_FLAMINGO_PLUGIN_BASENAME', plugin_basename( __FILE__ )
 define( 'AFL_EXPORTER_FOR_FLAMINGO_PLUGIN_DIR_PATH', plugin_dir_path( __FILE__ ) );
 define( 'AFL_EXPORTER_FOR_FLAMINGO_PLUGIN_DIR_URL', plugin_dir_url( __FILE__ ) );
 
-require_once 'vendor/autoload.php';
+require_once __DIR__ . '/vendor/autoload.php';
 
 /**
  * Get plugin instance
