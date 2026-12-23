@@ -4,7 +4,7 @@ Tags: flamingo
 License: GPLv3 or later
 Requires at least: 6.0
 Tested up to: 7.2
-Stable tag: 1.2.5
+Stable tag: 1.2.6
 
 Provide hooks to extend the Flamingo CSV Exporter class.
 
@@ -41,6 +41,10 @@ The following plugins integrates with this plugin:
 Upload the plugin to your WordPress site and activate it.
 
 == Changelog ==
+
+= 1.2.6 - 2026-12-24 =
+
+* Fixed missing directory path for vendor/autoload.php.
 
 = 1.2.5 - 2026-12-22 =
 
